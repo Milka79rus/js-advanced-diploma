@@ -23,7 +23,24 @@
  * ```
  * */
 export function calcTileType(index, boardSize) {
-  // TODO: ваш код будет тут
+  const row = Math.floor(index / boardSize); // Номер строки (от 0 до boardSize - 1)
+  const col = index % boardSize;            // Номер колонки (от 0 до boardSize - 1)
+
+  // 1. Проверяем углы
+  if (row === 0 && col === 0) return 'top-left';
+  if (row === 0 && col === boardSize - 1) return 'top-right';
+  if (row === boardSize - 1 && col === 0) return 'bottom-left';
+  if (row === boardSize - 1 && col === boardSize - 1) return 'bottom-right';
+
+  // 2. Проверяем верхнюю и нижнюю границы
+  if (row === 0) return 'top';
+  if (row === boardSize - 1) return 'bottom';
+
+  // 3. Проверяем левую и правую границы
+  if (col === 0) return 'left';
+  if (col === boardSize - 1) return 'right';
+
+  // 4. Все остальное — центр
   return 'center';
 }
 
@@ -37,4 +54,7 @@ export function calcHealthLevel(health) {
   }
 
   return 'high';
+}
+export function formatCharacterStats(level, attack, defence, health) {
+  return `\u{1F396}${level} \u{2694}${attack} \u{1F6E1}${defence} \u{2764}${health}`;
 }
